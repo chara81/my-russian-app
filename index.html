@@ -73,21 +73,27 @@
     .wo-btn-ghost { background: #27272a; color: #e4e4e7; border: 1px solid #3f3f46; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
     .wo-btn-danger { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3); padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; }
     .wo-input { background: #09090b !important; color: #f4f4f5 !important; border: 1px solid #3f3f46 !important; margin-bottom: 0 !important; padding: 8px !important; border-radius: 8px !important; }
-    .set-grid-head { display: grid; grid-template-columns: 36px 1fr 1fr 1fr 40px; gap: 6px; font-size: 10px; color: #71717a; text-align: center; margin-bottom: 6px; font-weight: bold; }
-    .set-row { display: grid; grid-template-columns: 36px 1fr 1fr 1fr 40px; gap: 6px; align-items: center; margin-bottom: 6px; padding: 4px; border-radius: 8px; }
+    .set-grid-head { display: grid; grid-template-columns: 30px 1fr 1fr 1fr 36px 28px; gap: 5px; font-size: 10px; color: #71717a; text-align: center; margin-bottom: 6px; font-weight: bold; }
+    .set-row { display: grid; grid-template-columns: 30px 1fr 1fr 1fr 36px 28px; gap: 5px; align-items: center; margin-bottom: 6px; padding: 4px; border-radius: 8px; }
     .set-row.completed { background: rgba(22, 163, 74, 0.15); }
     .set-num { text-align: center; font-size: 12px; font-weight: bold; color: #a1a1aa; }
     .set-prev { text-align: center; font-size: 11px; color: #71717a; }
     .set-check { width: 32px; height: 32px; border-radius: 8px; border: 1px solid #3f3f46; background: #27272a; color: #71717a; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; margin: 0 auto; }
     .set-check.done { background: #16a34a; border-color: #22c55e; color: #ffffff; }
+    .set-del { width: 26px; height: 26px; border-radius: 6px; border: 1px solid rgba(239,68,68,0.25); background: transparent; color: #f87171; font-size: 11px; cursor: pointer; display: flex; align-items: center; justify-content: center; margin: 0 auto; }
+    .set-del:disabled { opacity: 0.25; cursor: not-allowed; }
     .wo-ex-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: #09090b; border-radius: 8px; margin-bottom: 6px; font-size: 13px; border: 1px solid #27272a; }
+    .wo-day-box { height: 40px; background: #09090b; border-radius: 8px; border: 1px solid #27272a; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; color: #a1a1aa; cursor: pointer; position: relative; }
+    .wo-day-box.has-log { background: rgba(22, 163, 74, 0.2); border-color: #22c55e; color: #4ade80; font-weight: bold; }
+    .wo-day-box.selected { border-color: #60a5fa; border-width: 2px; color: #ffffff; }
+    .wo-today-dot { width: 5px; height: 5px; background: #60a5fa; border-radius: 50%; position: absolute; top: 3px; right: 3px; }
   </style>
 </head>
 <body>
   <div id="app" class="container"></div>
 
   <script>
-    var SECRET_PASSWORD = "9872164";
+    var SECRET_PASSWORD = "141592653589793238462643383279";
     var BASE_DATE_STR = "2026-10-12";
 
     // --- ロシア語データ ---
@@ -528,13 +534,16 @@
       } catch (e) { return null; }
     }
 
+    var todayInitial = getTodayStr();
+    var todayParts = todayInitial.split('-');
+
     var state = {
       isAuthenticated: false,
       authError: false,
       subject: null, // null | 'russian' | 'math' | 'workout'
       // ロシア語
       activeTest: null,
-      selectedRecordDate: getTodayStr(),
+      selectedRecordDate: todayInitial,
       historyLogs: safeParse('ru_app_history_logs') || {},
       reviewPool: safeParse('ru_app_review_pool') || [],
       failCounts: safeParse('ru_app_fail_counts') || {},
@@ -553,10 +562,13 @@
       woTab: 'routines', // 'routines' | 'active' | 'history'
       woRoutines: safeParse('wo_routines') || DEFAULT_ROUTINES,
       woHistory: safeParse('wo_history') || [],
-      woActiveSession: null, // { routineName, date, exercises: [{ name, sets: [{ weight, reps, done }] }] }
+      woActiveSession: null,
       woNewRoutineName: '',
       woEditingRoutineId: null,
-      woNewExerciseName: ''
+      woNewExerciseName: '',
+      woCalYear: parseInt(todayParts[0], 10),
+      woCalMonth: parseInt(todayParts[1], 10),
+      woSelectedDate: todayInitial
     };
 
     function saveWorkoutData() {
@@ -781,7 +793,7 @@
 
         var woChoice = document.createElement('button');
         woChoice.className = "select-card workout-choice";
-        woChoice.innerHTML = '<div style="font-size:16px;font-weight:bold;color:#22c55e;margin-bottom:4px;">💪 ワークアウト記録（Hevy風）</div><div style="font-size:12px;color:#a1a1aa;">ルーティン作成・重量/回数/セット記録・履歴管理</div>';
+        woChoice.innerHTML = '<div style="font-size:16px;font-weight:bold;color:#22c55e;margin-bottom:4px;">💪 ワークアウト記録（Hevy風）</div><div style="font-size:12px;color:#a1a1aa;">ルーティン作成・重量/回数/セット記録・カレンダー履歴</div>';
         woChoice.onclick = function() { state.subject = 'workout'; render(); };
 
         grid.appendChild(ruChoice);
@@ -826,7 +838,7 @@
         var tabDefs = [
           { id: 'routines', label: 'ルーティン' },
           { id: 'active', label: '記録中' + (state.woActiveSession ? ' ●' : '') },
-          { id: 'history', label: '履歴 (' + state.woHistory.length + ')' }
+          { id: 'history', label: 'カレンダー履歴' }
         ];
         tabDefs.forEach(function(td) {
           var tb = document.createElement('button');
@@ -1036,7 +1048,7 @@
 
               var gridHead = document.createElement('div');
               gridHead.className = "set-grid-head";
-              gridHead.innerHTML = '<div>SET</div><div>前回</div><div>kg</div><div>回</div><div>✓</div>';
+              gridHead.innerHTML = '<div>SET</div><div>前回</div><div>kg</div><div>回</div><div>✓</div><div>消</div>';
               exCard.appendChild(gridHead);
 
               ex.sets.forEach(function(setObj, sIdx) {
@@ -1073,11 +1085,25 @@
                   render();
                 };
 
+                var delSetBtn = document.createElement('button');
+                delSetBtn.className = "set-del";
+                delSetBtn.textContent = "✕";
+                delSetBtn.title = "このセットを削除";
+                if (ex.sets.length <= 1) {
+                  delSetBtn.disabled = true;
+                } else {
+                  delSetBtn.onclick = function() {
+                    ex.sets.splice(sIdx, 1);
+                    render();
+                  };
+                }
+
                 row.appendChild(num);
                 row.appendChild(prevDiv);
                 row.appendChild(wIn);
                 row.appendChild(rIn);
                 row.appendChild(chk);
+                row.appendChild(delSetBtn);
                 exCard.appendChild(row);
               });
 
@@ -1115,6 +1141,10 @@
                 totalVolume: Math.round(totalVol),
                 exercises: savedExercises
               });
+              state.woSelectedDate = ses.date;
+              var sp = ses.date.split('-');
+              state.woCalYear = parseInt(sp[0], 10);
+              state.woCalMonth = parseInt(sp[1], 10);
               state.woActiveSession = null;
               state.woTab = 'history';
               saveWorkoutData();
@@ -1124,17 +1154,138 @@
           }
         }
 
-        // --- タブ3: 履歴一覧 ---
+        // --- タブ3: カレンダー履歴 ---
         else if (state.woTab === 'history') {
-          if (state.woHistory.length === 0) {
-            var noHist = document.createElement('div');
-            noHist.className = "wo-card";
-            noHist.style.textAlign = "center";
-            noHist.style.color = "#71717a";
-            noHist.textContent = "まだ完了したワークアウトの記録がありません。";
-            app.appendChild(noHist);
+          var calCard = document.createElement('div');
+          calCard.className = "wo-card";
+
+          var calHead = document.createElement('div');
+          calHead.style.display = "flex";
+          calHead.style.justifyContent = "space-between";
+          calHead.style.alignItems = "center";
+          calHead.style.marginBottom = "10px";
+
+          var prevMonthBtn = document.createElement('button');
+          prevMonthBtn.className = "wo-btn-ghost";
+          prevMonthBtn.style.padding = "4px 10px";
+          prevMonthBtn.textContent = "‹ 前月";
+          prevMonthBtn.onclick = function() {
+            state.woCalMonth--;
+            if (state.woCalMonth < 1) { state.woCalMonth = 12; state.woCalYear--; }
+            render();
+          };
+
+          var monthTitle = document.createElement('strong');
+          monthTitle.style.fontSize = "14px";
+          monthTitle.textContent = state.woCalYear + "年 " + state.woCalMonth + "月";
+
+          var nextMonthBtn = document.createElement('button');
+          nextMonthBtn.className = "wo-btn-ghost";
+          nextMonthBtn.style.padding = "4px 10px";
+          nextMonthBtn.textContent = "次月 ›";
+          nextMonthBtn.onclick = function() {
+            state.woCalMonth++;
+            if (state.woCalMonth > 12) { state.woCalMonth = 1; state.woCalYear++; }
+            render();
+          };
+
+          calHead.appendChild(prevMonthBtn);
+          calHead.appendChild(monthTitle);
+          calHead.appendChild(nextMonthBtn);
+          calCard.appendChild(calHead);
+
+          var wkHead = document.createElement('div');
+          wkHead.className = "grid-7 week-head";
+          wkHead.innerHTML = '<div style="color:#f87171;">日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div style="color:#60a5fa;">土</div>';
+          calCard.appendChild(wkHead);
+
+          var firstDay = new Date(state.woCalYear, state.woCalMonth - 1, 1).getDay();
+          var lastDate = new Date(state.woCalYear, state.woCalMonth, 0).getDate();
+          var woTodayStr = getTodayStr();
+
+          var logDateMap = {};
+          state.woHistory.forEach(function(h) {
+            logDateMap[h.date] = (logDateMap[h.date] || 0) + 1;
+          });
+
+          var grid = document.createElement('div');
+          grid.className = "grid-7";
+
+          for (var b = 0; b < firstDay; b++) {
+            var blank = document.createElement('div');
+            blank.style.height = "40px";
+            grid.appendChild(blank);
+          }
+
+          for (var d = 1; d <= lastDate; d++) {
+            (function(dayNum) {
+              var mStr = state.woCalMonth < 10 ? '0' + state.woCalMonth : '' + state.woCalMonth;
+              var dStrPad = dayNum < 10 ? '0' + dayNum : '' + dayNum;
+              var fullDate = state.woCalYear + '-' + mStr + '-' + dStrPad;
+              var hasLog = !!logDateMap[fullDate];
+              var isSelected = (fullDate === state.woSelectedDate);
+              var isToday = (fullDate === woTodayStr);
+
+              var cell = document.createElement('div');
+              cell.className = "wo-day-box " + (hasLog ? "has-log " : "") + (isSelected ? "selected" : "");
+              cell.onclick = function() {
+                state.woSelectedDate = fullDate;
+                render();
+              };
+
+              var numSpan = document.createElement('span');
+              numSpan.textContent = dayNum;
+              cell.appendChild(numSpan);
+
+              if (hasLog) {
+                var mark = document.createElement('span');
+                mark.style.fontSize = "9px";
+                mark.style.lineHeight = "1";
+                mark.textContent = "✓" + (logDateMap[fullDate] > 1 ? logDateMap[fullDate] : "");
+                cell.appendChild(mark);
+              }
+
+              if (isToday) {
+                var dot = document.createElement('div');
+                dot.className = "wo-today-dot";
+                cell.appendChild(dot);
+              }
+
+              grid.appendChild(cell);
+            })(d);
+          }
+
+          calCard.appendChild(grid);
+          app.appendChild(calCard);
+
+          // 選択日の詳細ログ表示
+          var selectedLogs = [];
+          state.woHistory.forEach(function(h, idx) {
+            if (h.date === state.woSelectedDate) {
+              selectedLogs.push({ data: h, rawIdx: idx });
+            }
+          });
+
+          var detailTitle = document.createElement('div');
+          detailTitle.style.fontSize = "12px";
+          detailTitle.style.fontWeight = "bold";
+          detailTitle.style.color = "#a1a1aa";
+          detailTitle.style.margin = "8px 4px";
+          detailTitle.textContent = "📅 " + state.woSelectedDate + " の記録（" + selectedLogs.length + "件）";
+          app.appendChild(detailTitle);
+
+          if (selectedLogs.length === 0) {
+            var noLogCard = document.createElement('div');
+            noLogCard.className = "wo-card";
+            noLogCard.style.textAlign = "center";
+            noLogCard.style.color = "#71717a";
+            noLogCard.style.fontSize = "13px";
+            noLogCard.textContent = "この日のワークアウト記録はありません。";
+            app.appendChild(noLogCard);
           } else {
-            state.woHistory.forEach(function(h, hIdx) {
+            selectedLogs.forEach(function(entry) {
+              var h = entry.data;
+              var hIdx = entry.rawIdx;
               var hCard = document.createElement('div');
               hCard.className = "wo-card";
               var hHead = document.createElement('div');
@@ -1142,7 +1293,7 @@
               hHead.style.justifyContent = "space-between";
               hHead.style.alignItems = "flex-start";
               hHead.style.marginBottom = "8px";
-              hHead.innerHTML = '<div><strong style="font-size:15px;">' + h.routineName + '</strong><div style="font-size:11px;color:#a1a1aa;">' + h.date + ' ・ 総ボリューム: ' + h.totalVolume + ' kg</div></div>';
+              hHead.innerHTML = '<div><strong style="font-size:15px;">' + h.routineName + '</strong><div style="font-size:11px;color:#a1a1aa;">総ボリューム: ' + h.totalVolume + ' kg</div></div>';
 
               var delH = document.createElement('button');
               delH.className = "wo-btn-danger";
