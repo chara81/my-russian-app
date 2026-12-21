@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>学習ポータル（ロシア語 / 数学）</title>
+  <title>学習ポータル（ロシア語 / 数学 / ワークアウト）</title>
   <!-- 数式を綺麗に描画するMathJax -->
   <script>
     window.MathJax = {
@@ -15,6 +15,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #f8fafc; color: #1e293b; padding: 16px; min-height: 100vh; }
     body.math-theme { background-color: #0f172a; color: #f8fafc; }
+    body.workout-theme { background-color: #09090b; color: #f4f4f5; }
     .container { max-width: 520px; margin: 0 auto; }
     .card { background: #ffffff; padding: 16px; border-radius: 16px; border: 1px solid #e2e8f0; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
     .btn { background: #4f46e5; color: white; border: none; padding: 10px 16px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; width: 100%; text-align: center; display: block; }
@@ -32,7 +33,7 @@
     .day-box.selected { border-color: #4f46e5; border-width: 2px; }
     .day-box.weekend { background: #f1f5f9; opacity: 0.6; }
     .today-dot { width: 5px; height: 5px; background: #4f46e5; border-radius: 50%; position: absolute; top: 3px; right: 3px; }
-    input[type="text"], input[type="password"] { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; text-align: center; margin-bottom: 12px; font-size: 14px; }
+    input[type="text"], input[type="password"], input[type="number"] { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; text-align: center; margin-bottom: 12px; font-size: 14px; }
     .badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: bold; background: #e0e7ff; color: #3730a3; margin-bottom: 12px; }
     .badge-friday { background: #fef3c7; color: #92400e; }
     .error-text { color: #ef4444; font-size: 13px; margin-top: 8px; text-align: center; font-weight: bold; }
@@ -44,6 +45,8 @@
     .select-card:hover { border-color: #4f46e5; transform: translateY(-2px); }
     .select-card.math-choice { background: #1e293b; color: #f8fafc; border-color: #334155; }
     .select-card.math-choice:hover { border-color: #38bdf8; }
+    .select-card.workout-choice { background: #18181b; color: #f4f4f5; border-color: #27272a; }
+    .select-card.workout-choice:hover { border-color: #22c55e; }
 
     /* 数学専用スタイル */
     .math-card { background: #1e293b; border: 1px solid #334155; border-radius: 20px; padding: 24px 18px; margin-bottom: 14px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3); }
@@ -59,13 +62,32 @@
     .fav-btn { background: none; border: 1px solid #475569; color: #94a3b8; padding: 4px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; }
     .fav-btn.active { border-color: #f59e0b; color: #fbbf24; background: rgba(245, 158, 11, 0.1); }
     .stock-item { background: #0f172a; padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; cursor: pointer; border: 1px solid #1e293b; color: #e2e8f0; }
+
+    /* ワークアウト（Hevy風）スタイル */
+    .wo-card { background: #18181b; border: 1px solid #27272a; border-radius: 16px; padding: 16px; margin-bottom: 12px; color: #f4f4f5; }
+    .wo-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 14px; background: #18181b; padding: 4px; border-radius: 12px; border: 1px solid #27272a; }
+    .wo-tab { background: transparent; border: none; color: #a1a1aa; padding: 8px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
+    .wo-tab.active { background: #27272a; color: #ffffff; }
+    .wo-btn-primary { background: #2563eb; color: #ffffff; border: none; padding: 10px 14px; border-radius: 10px; font-weight: bold; font-size: 13px; cursor: pointer; width: 100%; }
+    .wo-btn-green { background: #16a34a; color: #ffffff; border: none; padding: 12px 16px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; width: 100%; }
+    .wo-btn-ghost { background: #27272a; color: #e4e4e7; border: 1px solid #3f3f46; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
+    .wo-btn-danger { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3); padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; }
+    .wo-input { background: #09090b !important; color: #f4f4f5 !important; border: 1px solid #3f3f46 !important; margin-bottom: 0 !important; padding: 8px !important; border-radius: 8px !important; }
+    .set-grid-head { display: grid; grid-template-columns: 36px 1fr 1fr 1fr 40px; gap: 6px; font-size: 10px; color: #71717a; text-align: center; margin-bottom: 6px; font-weight: bold; }
+    .set-row { display: grid; grid-template-columns: 36px 1fr 1fr 1fr 40px; gap: 6px; align-items: center; margin-bottom: 6px; padding: 4px; border-radius: 8px; }
+    .set-row.completed { background: rgba(22, 163, 74, 0.15); }
+    .set-num { text-align: center; font-size: 12px; font-weight: bold; color: #a1a1aa; }
+    .set-prev { text-align: center; font-size: 11px; color: #71717a; }
+    .set-check { width: 32px; height: 32px; border-radius: 8px; border: 1px solid #3f3f46; background: #27272a; color: #71717a; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; margin: 0 auto; }
+    .set-check.done { background: #16a34a; border-color: #22c55e; color: #ffffff; }
+    .wo-ex-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: #09090b; border-radius: 8px; margin-bottom: 6px; font-size: 13px; border: 1px solid #27272a; }
   </style>
 </head>
 <body>
   <div id="app" class="container"></div>
 
   <script>
-    var SECRET_PASSWORD = "5028";
+    var SECRET_PASSWORD = "9872164";
     var BASE_DATE_STR = "2026-10-12";
 
     // --- ロシア語データ ---
@@ -474,6 +496,13 @@
       }
     ];
 
+    // --- 初期ルーティン（Hevy風） ---
+    var DEFAULT_ROUTINES = [
+      { id: "r1", name: "上半身（押す日）", exercises: ["ベンチプレス", "ダンベルショルダープレス", "トライセプスプッシュダウン"] },
+      { id: "r2", name: "上半身（引く日）", exercises: ["ラットプルダウン", "シーテッドロウ", "ダンベルカール"] },
+      { id: "r3", name: "下半身", exercises: ["スクワット", "ルーマニアンデッドリフト", "レッグプレス"] }
+    ];
+
     function getTodayStr() {
       var now = new Date();
       var y = now.getFullYear();
@@ -502,8 +531,8 @@
     var state = {
       isAuthenticated: false,
       authError: false,
-      subject: null, // null（選択画面） | 'russian' | 'math'
-      // ロシア語用ステート
+      subject: null, // null | 'russian' | 'math' | 'workout'
+      // ロシア語
       activeTest: null,
       selectedRecordDate: getTodayStr(),
       historyLogs: safeParse('ru_app_history_logs') || {},
@@ -514,13 +543,61 @@
       testInput: '',
       testFeedback: '',
       testShowAnswer: false,
-      // 数学用ステート
+      // 数学
       mathIdx: 0,
       mathShowHint: false,
       mathShowAns: false,
       mathFavs: safeParse('math_favs') || [],
-      mathMemos: safeParse('math_memos') || {}
+      mathMemos: safeParse('math_memos') || {},
+      // ワークアウト（Hevy風）
+      woTab: 'routines', // 'routines' | 'active' | 'history'
+      woRoutines: safeParse('wo_routines') || DEFAULT_ROUTINES,
+      woHistory: safeParse('wo_history') || [],
+      woActiveSession: null, // { routineName, date, exercises: [{ name, sets: [{ weight, reps, done }] }] }
+      woNewRoutineName: '',
+      woEditingRoutineId: null,
+      woNewExerciseName: ''
     };
+
+    function saveWorkoutData() {
+      localStorage.setItem('wo_routines', JSON.stringify(state.woRoutines));
+      localStorage.setItem('wo_history', JSON.stringify(state.woHistory));
+    }
+
+    function getLastExerciseSets(exName) {
+      for (var i = 0; i < state.woHistory.length; i++) {
+        var session = state.woHistory[i];
+        for (var j = 0; j < session.exercises.length; j++) {
+          if (session.exercises[j].name === exName) {
+            return session.exercises[j].sets;
+          }
+        }
+      }
+      return [];
+    }
+
+    function startWorkoutFromRoutine(routine) {
+      var exercises = routine.exercises.map(function(exName) {
+        var prev = getLastExerciseSets(exName);
+        var defaultSets = [];
+        var count = prev.length > 0 ? prev.length : 3;
+        for (var s = 0; s < count; s++) {
+          defaultSets.push({
+            weight: prev[s] ? prev[s].weight : '',
+            reps: prev[s] ? prev[s].reps : '',
+            done: false
+          });
+        }
+        return { name: exName, sets: defaultSets };
+      });
+      state.woActiveSession = {
+        routineName: routine.name,
+        date: getTodayStr(),
+        exercises: exercises
+      };
+      state.woTab = 'active';
+      render();
+    }
 
     function saveFailCounts() {
       localStorage.setItem('ru_app_fail_counts', JSON.stringify(state.failCounts));
@@ -606,7 +683,7 @@
       if (inputEl && inputEl.value === SECRET_PASSWORD) {
         state.isAuthenticated = true;
         state.authError = false;
-        state.subject = null; // ログイン直後は科目選択画面へ
+        state.subject = null;
       } else {
         state.authError = true;
       }
@@ -618,16 +695,15 @@
       if (!app) return;
       app.innerHTML = '';
 
-      // テーマ切り替え
       if (state.isAuthenticated && state.subject === 'math') {
         document.body.className = 'math-theme';
+      } else if (state.isAuthenticated && state.subject === 'workout') {
+        document.body.className = 'workout-theme';
       } else {
         document.body.className = '';
       }
 
-      // ==========================================
       // 1. ログイン画面
-      // ==========================================
       if (!state.isAuthenticated) {
         var loginCard = document.createElement('div');
         loginCard.className = "card";
@@ -666,9 +742,7 @@
         return;
       }
 
-      // ==========================================
-      // 2. 科目選択画面（ロシア語 or 数学）
-      // ==========================================
+      // 2. モード選択画面
       if (state.subject === null) {
         var selCard = document.createElement('div');
         selCard.className = "card";
@@ -680,7 +754,7 @@
         topHead.style.justifyContent = "space-between";
         topHead.style.alignItems = "center";
         topHead.style.marginBottom = "16px";
-        topHead.innerHTML = '<div><h2 style="font-size:18px;">どちらを学習しますか？</h2><p style="font-size:12px;color:#64748b;margin-top:2px;">モードを選択してください</p></div>';
+        topHead.innerHTML = '<div><h2 style="font-size:18px;">どちらを開きますか？</h2><p style="font-size:12px;color:#64748b;margin-top:2px;">モードを選択してください</p></div>';
 
         var lockBtn = document.createElement('button');
         lockBtn.className = "btn btn-sub";
@@ -695,47 +769,418 @@
         var grid = document.createElement('div');
         grid.className = "select-grid";
 
-        // ロシア語選択ボタン
         var ruChoice = document.createElement('button');
         ruChoice.className = "select-card";
         ruChoice.innerHTML = '<div style="font-size:16px;font-weight:bold;color:#1e1b4b;margin-bottom:4px;">🇷🇺 ロシア語 日課学習</div><div style="font-size:12px;color:#64748b;">月〜木の2日サイクル学習・金曜まとめテスト・単語/文法</div>';
-        ruChoice.onclick = function() {
-          state.subject = 'russian';
-          state.activeTest = null;
-          render();
-        };
+        ruChoice.onclick = function() { state.subject = 'russian'; state.activeTest = null; render(); };
 
-        // 数学選択ボタン
         var mathChoice = document.createElement('button');
         mathChoice.className = "select-card math-choice";
         mathChoice.innerHTML = '<div style="font-size:16px;font-weight:bold;color:#38bdf8;margin-bottom:4px;">∑ 数学の思考トリガー</div><div style="font-size:12px;color:#94a3b8;">1つの数式・問いから自由に思考を広げる（ヒント・解説・メモ帳付き）</div>';
-        mathChoice.onclick = function() {
-          state.subject = 'math';
-          render();
-        };
+        mathChoice.onclick = function() { state.subject = 'math'; render(); };
+
+        var woChoice = document.createElement('button');
+        woChoice.className = "select-card workout-choice";
+        woChoice.innerHTML = '<div style="font-size:16px;font-weight:bold;color:#22c55e;margin-bottom:4px;">💪 ワークアウト記録（Hevy風）</div><div style="font-size:12px;color:#a1a1aa;">ルーティン作成・重量/回数/セット記録・履歴管理</div>';
+        woChoice.onclick = function() { state.subject = 'workout'; render(); };
 
         grid.appendChild(ruChoice);
         grid.appendChild(mathChoice);
+        grid.appendChild(woChoice);
         selCard.appendChild(grid);
         app.appendChild(selCard);
         return;
       }
 
-      // ==========================================
-      // 3. 数学モード画面
-      // ==========================================
+      // 3. ワークアウトモード画面（Hevy風）
+      if (state.subject === 'workout') {
+        var wHeader = document.createElement('div');
+        wHeader.style.display = "flex";
+        wHeader.style.justifyContent = "space-between";
+        wHeader.style.alignItems = "center";
+        wHeader.style.marginBottom = "12px";
+        wHeader.innerHTML = '<strong style="font-size:15px;color:#22c55e;">💪 WORKOUT LOG</strong>';
+
+        var wBtnGroup = document.createElement('div');
+        wBtnGroup.style.display = "flex";
+        wBtnGroup.style.gap = "6px";
+
+        var wSwitchBtn = document.createElement('button');
+        wSwitchBtn.className = "fav-btn";
+        wSwitchBtn.textContent = "科目切替";
+        wSwitchBtn.onclick = function() { state.subject = null; render(); };
+
+        var wLockBtn = document.createElement('button');
+        wLockBtn.className = "fav-btn";
+        wLockBtn.textContent = "ロック";
+        wLockBtn.onclick = function() { state.isAuthenticated = false; render(); };
+
+        wBtnGroup.appendChild(wSwitchBtn);
+        wBtnGroup.appendChild(wLockBtn);
+        wHeader.appendChild(wBtnGroup);
+        app.appendChild(wHeader);
+
+        // タブ
+        var tabs = document.createElement('div');
+        tabs.className = "wo-tabs";
+        var tabDefs = [
+          { id: 'routines', label: 'ルーティン' },
+          { id: 'active', label: '記録中' + (state.woActiveSession ? ' ●' : '') },
+          { id: 'history', label: '履歴 (' + state.woHistory.length + ')' }
+        ];
+        tabDefs.forEach(function(td) {
+          var tb = document.createElement('button');
+          tb.className = "wo-tab " + (state.woTab === td.id ? "active" : "");
+          tb.textContent = td.label;
+          tb.onclick = function() { state.woTab = td.id; render(); };
+          tabs.appendChild(tb);
+        });
+        app.appendChild(tabs);
+
+        // --- タブ1: ルーティン作成・管理 ---
+        if (state.woTab === 'routines') {
+          var addCard = document.createElement('div');
+          addCard.className = "wo-card";
+          addCard.innerHTML = '<div style="font-size:12px;font-weight:bold;color:#a1a1aa;margin-bottom:8px;">＋ 新しいルーティンを作成</div>';
+          var addRow = document.createElement('div');
+          addRow.style.display = "flex";
+          addRow.style.gap = "8px";
+
+          var rNameIn = document.createElement('input');
+          rNameIn.type = "text";
+          rNameIn.className = "wo-input";
+          rNameIn.style.textAlign = "left";
+          rNameIn.placeholder = "例：胸・肩の日";
+          rNameIn.value = state.woNewRoutineName;
+          rNameIn.oninput = function(e) { state.woNewRoutineName = e.target.value; };
+
+          var rAddBtn = document.createElement('button');
+          rAddBtn.className = "wo-btn-primary";
+          rAddBtn.style.width = "auto";
+          rAddBtn.style.whiteSpace = "nowrap";
+          rAddBtn.textContent = "作成";
+          rAddBtn.onclick = function() {
+            var name = state.woNewRoutineName.trim();
+            if (!name) return;
+            state.woRoutines.unshift({ id: 'r_' + Date.now(), name: name, exercises: [] });
+            state.woNewRoutineName = '';
+            saveWorkoutData();
+            render();
+          };
+
+          addRow.appendChild(rNameIn);
+          addRow.appendChild(rAddBtn);
+          addCard.appendChild(addRow);
+          app.appendChild(addCard);
+
+          state.woRoutines.forEach(function(routine, rIdx) {
+            var rCard = document.createElement('div');
+            rCard.className = "wo-card";
+
+            var rHead = document.createElement('div');
+            rHead.style.display = "flex";
+            rHead.style.justifyContent = "space-between";
+            rHead.style.alignItems = "center";
+            rHead.style.marginBottom = "10px";
+            rHead.innerHTML = '<strong style="font-size:15px;">' + routine.name + '</strong>';
+
+            var rActions = document.createElement('div');
+            rActions.style.display = "flex";
+            rActions.style.gap = "6px";
+
+            var editToggle = document.createElement('button');
+            editToggle.className = "wo-btn-ghost";
+            editToggle.style.padding = "4px 8px";
+            editToggle.style.fontSize = "11px";
+            editToggle.textContent = (state.woEditingRoutineId === routine.id) ? "閉じる" : "種目編集";
+            editToggle.onclick = function() {
+              state.woEditingRoutineId = (state.woEditingRoutineId === routine.id) ? null : routine.id;
+              state.woNewExerciseName = '';
+              render();
+            };
+
+            var delRoutine = document.createElement('button');
+            delRoutine.className = "wo-btn-danger";
+            delRoutine.textContent = "削除";
+            delRoutine.onclick = function() {
+              state.woRoutines.splice(rIdx, 1);
+              saveWorkoutData();
+              render();
+            };
+
+            rActions.appendChild(editToggle);
+            rActions.appendChild(delRoutine);
+            rHead.appendChild(rActions);
+            rCard.appendChild(rHead);
+
+            if (routine.exercises.length === 0) {
+              var emptyP = document.createElement('div');
+              emptyP.style.fontSize = "12px";
+              emptyP.style.color = "#71717a";
+              emptyP.style.marginBottom = "10px";
+              emptyP.textContent = "まだ種目がありません。「種目編集」から追加してください。";
+              rCard.appendChild(emptyP);
+            } else {
+              var exListDiv = document.createElement('div');
+              exListDiv.style.fontSize = "12px";
+              exListDiv.style.color = "#a1a1aa";
+              exListDiv.style.marginBottom = "12px";
+              exListDiv.textContent = routine.exercises.join(' / ');
+              rCard.appendChild(exListDiv);
+            }
+
+            if (state.woEditingRoutineId === routine.id) {
+              var editBox = document.createElement('div');
+              editBox.style.borderTop = "1px solid #27272a";
+              editBox.style.paddingTop = "10px";
+              editBox.style.marginBottom = "12px";
+
+              routine.exercises.forEach(function(exName, exIdx) {
+                var exRow = document.createElement('div');
+                exRow.className = "wo-ex-item";
+                exRow.innerHTML = '<span>' + exName + '</span>';
+                var delEx = document.createElement('button');
+                delEx.className = "wo-btn-danger";
+                delEx.textContent = "✕";
+                delEx.onclick = function() {
+                  routine.exercises.splice(exIdx, 1);
+                  saveWorkoutData();
+                  render();
+                };
+                exRow.appendChild(delEx);
+                editBox.appendChild(exRow);
+              });
+
+              var addExRow = document.createElement('div');
+              addExRow.style.display = "flex";
+              addExRow.style.gap = "6px";
+              addExRow.style.marginTop = "8px";
+
+              var exIn = document.createElement('input');
+              exIn.type = "text";
+              exIn.className = "wo-input";
+              exIn.style.textAlign = "left";
+              exIn.placeholder = "種目名（例：懸垂）";
+              exIn.value = state.woNewExerciseName;
+              exIn.oninput = function(e) { state.woNewExerciseName = e.target.value; };
+
+              var addExBtn = document.createElement('button');
+              addExBtn.className = "wo-btn-ghost";
+              addExBtn.style.whiteSpace = "nowrap";
+              addExBtn.textContent = "追加";
+              addExBtn.onclick = function() {
+                var ex = state.woNewExerciseName.trim();
+                if (!ex) return;
+                routine.exercises.push(ex);
+                state.woNewExerciseName = '';
+                saveWorkoutData();
+                render();
+              };
+
+              addExRow.appendChild(exIn);
+              addExRow.appendChild(addExBtn);
+              editBox.appendChild(addExRow);
+              rCard.appendChild(editBox);
+            }
+
+            var startBtn = document.createElement('button');
+            startBtn.className = "wo-btn-primary";
+            startBtn.textContent = "▶ このルーティンを開始";
+            startBtn.onclick = function() { startWorkoutFromRoutine(routine); };
+            rCard.appendChild(startBtn);
+
+            app.appendChild(rCard);
+          });
+        }
+
+        // --- タブ2: アクティブワークアウト記録 ---
+        else if (state.woTab === 'active') {
+          if (!state.woActiveSession) {
+            var emptyCard = document.createElement('div');
+            emptyCard.className = "wo-card";
+            emptyCard.style.textAlign = "center";
+            emptyCard.style.padding = "32px 16px";
+            emptyCard.innerHTML = '<div style="font-size:14px;color:#a1a1aa;margin-bottom:14px;">現在進行中のワークアウトはありません</div>';
+            var goBtn = document.createElement('button');
+            goBtn.className = "wo-btn-primary";
+            goBtn.style.width = "auto";
+            goBtn.style.margin = "0 auto";
+            goBtn.textContent = "ルーティンから開始する";
+            goBtn.onclick = function() { state.woTab = 'routines'; render(); };
+            emptyCard.appendChild(goBtn);
+            app.appendChild(emptyCard);
+          } else {
+            var ses = state.woActiveSession;
+            var sHeadCard = document.createElement('div');
+            sHeadCard.className = "wo-card";
+            sHeadCard.style.display = "flex";
+            sHeadCard.style.justifyContent = "space-between";
+            sHeadCard.style.alignItems = "center";
+            sHeadCard.innerHTML = '<div><strong style="font-size:15px;">' + ses.routineName + '</strong><div style="font-size:11px;color:#a1a1aa;">' + ses.date + '</div></div>';
+            var cancelBtn = document.createElement('button');
+            cancelBtn.className = "wo-btn-danger";
+            cancelBtn.textContent = "破棄";
+            cancelBtn.onclick = function() {
+              state.woActiveSession = null;
+              state.woTab = 'routines';
+              render();
+            };
+            sHeadCard.appendChild(cancelBtn);
+            app.appendChild(sHeadCard);
+
+            ses.exercises.forEach(function(ex, exIdx) {
+              var prevSets = getLastExerciseSets(ex.name);
+              var exCard = document.createElement('div');
+              exCard.className = "wo-card";
+              exCard.innerHTML = '<div style="font-size:14px;font-weight:bold;color:#60a5fa;margin-bottom:10px;">' + ex.name + '</div>';
+
+              var gridHead = document.createElement('div');
+              gridHead.className = "set-grid-head";
+              gridHead.innerHTML = '<div>SET</div><div>前回</div><div>kg</div><div>回</div><div>✓</div>';
+              exCard.appendChild(gridHead);
+
+              ex.sets.forEach(function(setObj, sIdx) {
+                var row = document.createElement('div');
+                row.className = "set-row " + (setObj.done ? "completed" : "");
+
+                var num = document.createElement('div');
+                num.className = "set-num";
+                num.textContent = sIdx + 1;
+
+                var prevDiv = document.createElement('div');
+                prevDiv.className = "set-prev";
+                prevDiv.textContent = prevSets[sIdx] ? (prevSets[sIdx].weight + '×' + prevSets[sIdx].reps) : '-';
+
+                var wIn = document.createElement('input');
+                wIn.type = "number";
+                wIn.className = "wo-input";
+                wIn.placeholder = "0";
+                wIn.value = setObj.weight;
+                wIn.oninput = function(e) { setObj.weight = e.target.value; };
+
+                var rIn = document.createElement('input');
+                rIn.type = "number";
+                rIn.className = "wo-input";
+                rIn.placeholder = "0";
+                rIn.value = setObj.reps;
+                rIn.oninput = function(e) { setObj.reps = e.target.value; };
+
+                var chk = document.createElement('button');
+                chk.className = "set-check " + (setObj.done ? "done" : "");
+                chk.textContent = "✓";
+                chk.onclick = function() {
+                  setObj.done = !setObj.done;
+                  render();
+                };
+
+                row.appendChild(num);
+                row.appendChild(prevDiv);
+                row.appendChild(wIn);
+                row.appendChild(rIn);
+                row.appendChild(chk);
+                exCard.appendChild(row);
+              });
+
+              var addSetBtn = document.createElement('button');
+              addSetBtn.className = "wo-btn-ghost";
+              addSetBtn.style.width = "100%";
+              addSetBtn.style.marginTop = "6px";
+              addSetBtn.textContent = "＋ セットを追加";
+              addSetBtn.onclick = function() {
+                var last = ex.sets[ex.sets.length - 1];
+                ex.sets.push({ weight: last ? last.weight : '', reps: last ? last.reps : '', done: false });
+                render();
+              };
+              exCard.appendChild(addSetBtn);
+              app.appendChild(exCard);
+            });
+
+            var finishBtn = document.createElement('button');
+            finishBtn.className = "wo-btn-green";
+            finishBtn.textContent = "✓ ワークアウトを完了して保存";
+            finishBtn.onclick = function() {
+              var totalVol = 0;
+              var savedExercises = ses.exercises.map(function(ex) {
+                var doneSets = ex.sets.filter(function(s) { return s.done; });
+                doneSets.forEach(function(s) {
+                  totalVol += (parseFloat(s.weight) || 0) * (parseInt(s.reps, 10) || 0);
+                });
+                return { name: ex.name, sets: doneSets };
+              }).filter(function(ex) { return ex.sets.length > 0; });
+
+              state.woHistory.unshift({
+                id: 'h_' + Date.now(),
+                routineName: ses.routineName,
+                date: ses.date,
+                totalVolume: Math.round(totalVol),
+                exercises: savedExercises
+              });
+              state.woActiveSession = null;
+              state.woTab = 'history';
+              saveWorkoutData();
+              render();
+            };
+            app.appendChild(finishBtn);
+          }
+        }
+
+        // --- タブ3: 履歴一覧 ---
+        else if (state.woTab === 'history') {
+          if (state.woHistory.length === 0) {
+            var noHist = document.createElement('div');
+            noHist.className = "wo-card";
+            noHist.style.textAlign = "center";
+            noHist.style.color = "#71717a";
+            noHist.textContent = "まだ完了したワークアウトの記録がありません。";
+            app.appendChild(noHist);
+          } else {
+            state.woHistory.forEach(function(h, hIdx) {
+              var hCard = document.createElement('div');
+              hCard.className = "wo-card";
+              var hHead = document.createElement('div');
+              hHead.style.display = "flex";
+              hHead.style.justifyContent = "space-between";
+              hHead.style.alignItems = "flex-start";
+              hHead.style.marginBottom = "8px";
+              hHead.innerHTML = '<div><strong style="font-size:15px;">' + h.routineName + '</strong><div style="font-size:11px;color:#a1a1aa;">' + h.date + ' ・ 総ボリューム: ' + h.totalVolume + ' kg</div></div>';
+
+              var delH = document.createElement('button');
+              delH.className = "wo-btn-danger";
+              delH.textContent = "削除";
+              delH.onclick = function() {
+                state.woHistory.splice(hIdx, 1);
+                saveWorkoutData();
+                render();
+              };
+              hHead.appendChild(delH);
+              hCard.appendChild(hHead);
+
+              h.exercises.forEach(function(ex) {
+                var setsText = ex.sets.map(function(s) { return s.weight + 'kg×' + s.reps; }).join(', ');
+                var line = document.createElement('div');
+                line.style.fontSize = "12px";
+                line.style.color = "#d4d4d8";
+                line.style.marginTop = "4px";
+                line.innerHTML = '<span style="color:#60a5fa;font-weight:bold;">' + ex.name + '</span>: ' + setsText;
+                hCard.appendChild(line);
+              });
+              app.appendChild(hCard);
+            });
+          }
+        }
+        return;
+      }
+
+      // 4. 数学モード画面
       if (state.subject === 'math') {
         var p = MATH_PROBLEMS[state.mathIdx];
 
-        // ヘッダー
         var mHeader = document.createElement('div');
         mHeader.style.display = "flex";
         mHeader.style.justifyContent = "space-between";
         mHeader.style.alignItems = "center";
         mHeader.style.marginBottom = "14px";
-
-        var mTitle = document.createElement('div');
-        mTitle.innerHTML = '<strong style="font-size:14px;color:#94a3b8;">∑ MATH CONTEMPLATION</strong>';
+        mHeader.innerHTML = '<strong style="font-size:14px;color:#94a3b8;">∑ MATH CONTEMPLATION</strong>';
 
         var mBtnGroup = document.createElement('div');
         mBtnGroup.style.display = "flex";
@@ -753,11 +1198,9 @@
 
         mBtnGroup.appendChild(switchBtn);
         mBtnGroup.appendChild(mLockBtn);
-        mHeader.appendChild(mTitle);
         mHeader.appendChild(mBtnGroup);
         app.appendChild(mHeader);
 
-        // メイン問題カード
         var mCard = document.createElement('div');
         mCard.className = "math-card";
 
@@ -840,7 +1283,6 @@
 
         app.appendChild(mCard);
 
-        // メモ帳カード
         var memoCard = document.createElement('div');
         memoCard.className = "math-card";
         memoCard.style.padding = "16px 18px";
@@ -857,7 +1299,6 @@
         memoCard.appendChild(textarea);
         app.appendChild(memoCard);
 
-        // ストック一覧
         if (state.mathFavs.length > 0) {
           var stockCard = document.createElement('div');
           stockCard.className = "math-card";
@@ -884,16 +1325,13 @@
           app.appendChild(stockCard);
         }
 
-        // MathJax再描画
         if (window.MathJax && window.MathJax.typesetPromise) {
           MathJax.typesetPromise();
         }
         return;
       }
 
-      // ==========================================
-      // 4. ロシア語モード画面（既存仕様を完全維持）
-      // ==========================================
+      // 5. ロシア語モード画面
       var recDate = state.selectedRecordDate;
       var todayStr = getTodayStr();
       var dayInfo = getDayInfo(recDate);
@@ -904,7 +1342,6 @@
       var weekNames = ['日', '月', '火', '水', '木', '金', '土'];
       var currentWeekName = weekNames[dayInfo.dayOfWeek];
 
-      // --- ロシア語：テスト専用画面 ---
       if (state.activeTest !== null) {
         var testCard = document.createElement('div');
         testCard.className = "card";
@@ -944,10 +1381,7 @@
         exitBtn.style.padding = "4px 8px";
         exitBtn.style.fontSize = "12px";
         exitBtn.textContent = "✕ テストを中断して戻る";
-        exitBtn.onclick = function() {
-          state.activeTest = null;
-          render();
-        };
+        exitBtn.onclick = function() { state.activeTest = null; render(); };
 
         topRow.appendChild(titleBadge);
         topRow.appendChild(exitBtn);
@@ -958,10 +1392,7 @@
           var backBtn = document.createElement('button');
           backBtn.className = "btn";
           backBtn.textContent = "学習画面へ戻る";
-          backBtn.onclick = function() {
-            state.activeTest = null;
-            render();
-          };
+          backBtn.onclick = function() { state.activeTest = null; render(); };
           testCard.appendChild(backBtn);
         } else {
           var curItem = currentSet[state.testIdx];
@@ -1006,7 +1437,6 @@
             e.preventDefault();
             var targetAns = showTargetJp ? curItem.ru : curItem.jp;
             var userAns = state.testInput.trim();
-
             if (!userAns) return;
 
             var isCorrect = false;
@@ -1025,7 +1455,6 @@
             } else {
               state.testFailCount++;
               recordFail(curItem.ru);
-
               if (state.testFailCount >= 3) {
                 state.testFeedback = "❌ 3回間違えました。答えを表示し、復習リストに追加しました。";
                 state.testShowAnswer = true;
@@ -1084,7 +1513,6 @@
         return;
       }
 
-      // --- ロシア語：通常画面 ---
       var header = document.createElement('div');
       header.className = "card header";
       header.innerHTML = '<strong>🇷🇺 ロシア語 日課学習</strong>';
@@ -1134,10 +1562,8 @@
         weekendCard.innerHTML = '<h3 style="color:#64748b;margin-bottom:8px;">☕ 本日はお休み（' + currentWeekName + '曜日）です</h3><p style="font-size:12px;color:#94a3b8;">ゆっくり休みましょう。月曜日からまた再開します！</p>';
         app.appendChild(weekendCard);
       } else {
-        // 文法エリア
         var gCard = document.createElement('div');
         gCard.className = "card";
-        
         var gTitleRow = document.createElement('div');
         gTitleRow.className = "section-title";
         gTitleRow.innerHTML = '<span>📖 本日の文法（5問）</span>';
@@ -1197,13 +1623,11 @@
         gCard.appendChild(gTestBtn);
         app.appendChild(gCard);
 
-        // 単語エリア
         var vCard = document.createElement('div');
         vCard.className = "card";
-
         var vTitleRow = document.createElement('div');
         vTitleRow.className = "section-title";
-        
+
         var vSet = [];
         if (dayInfo.isFriday) {
           vTitleRow.innerHTML = '<span>🔤 金曜まとめ：苦手な単語5選</span>';
@@ -1288,7 +1712,6 @@
         app.appendChild(vCard);
       }
 
-      // 復習リスト
       if (state.reviewPool.length > 0) {
         var rCard = document.createElement('div');
         rCard.className = "card";
@@ -1321,7 +1744,6 @@
         app.appendChild(rCard);
       }
 
-      // カレンダー
       var recCard = document.createElement('div');
       recCard.className = "card";
 
