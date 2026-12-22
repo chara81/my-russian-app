@@ -50,9 +50,14 @@
 
     /* 数学専用スタイル */
     .math-card { background: #1e293b; border: 1px solid #334155; border-radius: 20px; padding: 24px 18px; margin-bottom: 14px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3); }
+    .math-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 14px; background: #1e293b; padding: 4px; border-radius: 12px; border: 1px solid #334155; }
+    .math-tab { background: transparent; border: none; color: #94a3b8; padding: 8px 4px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
+    .math-tab.active { background: #334155; color: #38bdf8; }
     .math-tag { display: inline-block; font-size: 11px; font-weight: bold; padding: 4px 10px; border-radius: 999px; background: #334155; color: #38bdf8; margin-bottom: 14px; }
-    .prompt-box { min-height: 130px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; font-size: 21px; line-height: 1.6; margin: 10px 0 20px 0; overflow-x: auto; }
-    .sub-note { font-size: 13px; color: #94a3b8; margin-top: 10px; }
+    .math-tag.calc-tag { color: #34d399; background: rgba(16, 185, 129, 0.15); }
+    .math-tag.exam-tag { color: #fbbf24; background: rgba(245, 158, 11, 0.15); }
+    .prompt-box { min-height: 130px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; font-size: 20px; line-height: 1.6; margin: 10px 0 20px 0; overflow-x: auto; }
+    .sub-note { font-size: 13px; color: #cbd5e1; margin-top: 10px; line-height: 1.6; }
     .btn-math-main { background: linear-gradient(135deg, #3b82f6, #6366f1); color: white; border: none; padding: 14px 20px; border-radius: 14px; font-size: 15px; font-weight: bold; cursor: pointer; width: 100%; box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4); }
     .math-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
     .btn-math-sub { background: #334155; color: #cbd5e1; border: none; padding: 10px; border-radius: 10px; font-size: 13px; font-weight: bold; cursor: pointer; }
@@ -402,8 +407,8 @@
       { ru: "мечта", reading: "メチター", jp: "夢" }
     ];
 
-    // --- 数学データ ---
-    var MATH_PROBLEMS = [
+    // --- 数学データ 1: 思考トリガー ---
+    var MATH_THINK_PROBLEMS = [
       {
         id: "zeta2",
         category: "解析学 / バーゼル問題",
@@ -502,6 +507,148 @@
       }
     ];
 
+    // --- 数学データ 2: 計算ドリル ---
+    var MATH_CALC_PROBLEMS = [
+      {
+        id: "calc_int1",
+        category: "定積分（置換積分）",
+        tex: "$$ \\int_{0}^{1} \\frac{x}{x^2 + 1} \\, dx $$",
+        note: "次の定積分の値を求めよ。",
+        hint: "分子の $x$ が分母 $x^2+1$ の微分 $2x$ の定数倍になっています。",
+        ans: "$$ \\frac{1}{2}\\ln 2 $$ $\\int_0^1 \\frac{1}{2}\\frac{(x^2+1)'}{x^2+1} dx = \\left[ \\frac{1}{2}\\ln(x^2+1) \\right]_0^1 = \\frac{1}{2}\\ln 2$。"
+      },
+      {
+        id: "calc_int2",
+        category: "不定積分（部分積分）",
+        tex: "$$ \\int x e^{2x} \\, dx $$",
+        note: "次の不定積分を求めよ（$C$ は積分定数）。",
+        hint: "$x$ を微分側、$e^{2x}$ を積分側にして部分積分を1回行います。",
+        ans: "$$ \\frac{1}{2}x e^{2x} - \\frac{1}{4}e^{2x} + C $$ $x \\cdot \\frac{1}{2}e^{2x} - \\int \\frac{1}{2}e^{2x} dx = \\frac{1}{2}x e^{2x} - \\frac{1}{4}e^{2x} + C$。"
+      },
+      {
+        id: "calc_lim1",
+        category: "極限",
+        tex: "$$ \\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2} $$",
+        note: "次の極限値を求めよ。",
+        hint: "半角の公式 $1 - \\cos x = 2\\sin^2\\frac{x}{2}$ を用いるか、分母分子に $1 + \\cos x$ を掛けます。",
+        ans: "$$ \\frac{1}{2} $$ $\\frac{\\sin^2 x}{x^2(1+\\cos x)} \\to 1^2 \\cdot \\frac{1}{1+1} = \\frac{1}{2}$。"
+      },
+      {
+        id: "calc_diff1",
+        category: "微分法",
+        tex: "$$ y = \\log(x + \\sqrt{x^2 + 1}) $$",
+        note: "$\\frac{dy}{dx}$ を求め、最も簡単な形にせよ。",
+        hint: "合成関数の微分公式を使います。分子を $\\sqrt{x^2+1}$ で通分すると綺麗に約分されます。",
+        ans: "$$ \\frac{1}{\\sqrt{x^2+1}} $$ $y' = \\frac{1 + \\frac{x}{\\sqrt{x^2+1}}}{x + \\sqrt{x^2+1}} = \\frac{\\frac{\\sqrt{x^2+1} + x}{\\sqrt{x^2+1}}}{x + \\sqrt{x^2+1}} = \\frac{1}{\\sqrt{x^2+1}}$。"
+      },
+      {
+        id: "calc_int3",
+        category: "定積分（三角関数）",
+        tex: "$$ \\int_{0}^{\\pi} \\sin^2 x \\, dx $$",
+        note: "次の定積分の値を求めよ。",
+        hint: "半角の公式 $\\sin^2 x = \\frac{1 - \\cos 2x}{2}$ を使います。",
+        ans: "$$ \\frac{\\pi}{2} $$ $\\int_0^{\\pi} \\frac{1 - \\cos 2x}{2} dx = \\left[ \\frac{x}{2} - \\frac{\\sin 2x}{4} \\right]_0^{\\pi} = \\frac{\\pi}{2}$。"
+      },
+      {
+        id: "calc_seq1",
+        category: "数列・漸化式",
+        tex: "$$ a_1 = 1, \\quad a_{n+1} = 2a_n + 3 $$",
+        note: "一般項 $a_n$ を求めよ。",
+        hint: "特性方程式 $\\alpha = 2\\alpha + 3$ を解いて、$a_{n+1} - \\alpha = 2(a_n - \\alpha)$ の形に変形します。",
+        ans: "$$ a_n = 2^{n+1} - 3 $$ $a_{n+1} + 3 = 2(a_n + 3)$ より、初項 $a_1+3=4$、公比 $2$ の等比数列。$a_n + 3 = 4 \\cdot 2^{n-1} = 2^{n+1}$。"
+      },
+      {
+        id: "calc_comp1",
+        category: "複素数平面",
+        tex: "$$ \\left( \\frac{1 + \\sqrt{3}i}{2} \\right)^{12} $$",
+        note: "次の式の値を求めよ。",
+        hint: "極形式 $\\cos\\frac{\\pi}{3} + i\\sin\\frac{\\pi}{3}$ になおして、ド・モアブルの定理を使います。",
+        ans: "$$ 1 $$ $\\cos\\left(12 \\cdot \\frac{\\pi}{3}\\right) + i\\sin\\left(12 \\cdot \\frac{\\pi}{3}\\right) = \\cos 4\\pi + i\\sin 4\\pi = 1$。"
+      },
+      {
+        id: "calc_mat1",
+        category: "線形代数（固有値）",
+        tex: "$$ A = \\begin{pmatrix} 3 & 1 \\\\ 2 & 2 \\end{pmatrix} $$",
+        note: "行列 $A$ の固有値をすべて求めよ。",
+        hint: "固有多項式 $\\det(A - \\lambda I) = (3-\\lambda)(2-\\lambda) - 2 = 0$ を解きます。",
+        ans: "$$ \\lambda = 1, \\ 4 $$ $\\lambda^2 - 5\\lambda + 4 = (\\lambda - 1)(\\lambda - 4) = 0$ より $\\lambda = 1, 4$。"
+      }
+    ];
+
+    // --- 数学データ 3: 入試・過去問 ---
+    var MATH_EXAM_PROBLEMS = [
+      {
+        id: "exam_tokyo_pi",
+        category: "東京大学（2003・前期理系）",
+        tex: "$$ \\pi > 3.05 $$",
+        note: "円周率が $3.05$ より大きいことを証明せよ。",
+        hint: "半径 $1$ の円に内接する正八角形または正十二角形の周の長さと、円周 $2\\pi$ を比較します。",
+        ans: "半径 $1$ の円に内接する正十二角形の周の長さは $12 \\times 2\\sin 15^\\circ = 24\\sin 15^\\circ$。$\\sin 15^\\circ = \\frac{\\sqrt{6}-\\sqrt{2}}{4}$ より、$2\\pi > 6(\\sqrt{6}-\\sqrt{2}) \\Rightarrow \\pi > 3(\\sqrt{6}-\\sqrt{2}) \\approx 3.105 > 3.05$（または $\\cos 30^\\circ = \\frac{\\sqrt{3}}{2}$ と余弦定理で辺の2乗を評価しても示せます）。"
+      },
+      {
+        id: "exam_kyoto_tan1",
+        category: "京都大学（2006・後期理系）",
+        tex: "$$ \\tan 1^\\circ $$",
+        note: "$\\tan 1^\\circ$ は有理数か無理数か。",
+        hint: "背理法で「$\\tan 1^\\circ$ が有理数」と仮定します。正接の加法定理を繰り返し使うと、$\tan n^\\circ$ もすべて有理数になります。",
+        ans: "**無理数**である。$\\tan 1^\\circ$ が有理数と仮定すると、加法定理 $\\tan((n+1)^\\circ) = \\frac{\\tan n^\\circ + \\tan 1^\\circ}{1 - \\tan n^\\circ \\tan 1^\\circ}$ により帰納的に $\\tan 60^\\circ = \\sqrt{3}$ も有理数となってしまい矛盾する。"
+      },
+      {
+        id: "exam_kyoto_prime",
+        category: "京都大学（2006・前期理系）",
+        tex: "$$ p, \\quad p^2 + 2 $$",
+        note: "$p$ と $p^2 + 2$ がともに素数であるような $p$ をすべて求めよ。",
+        hint: "整数 $p$ を $3$ で割った余り（$p \\equiv 0, 1, 2 \\pmod 3$）で場合分けしてみましょう。",
+        ans: "$$ p = 3 $$ $p \\neq 3$ のとき $p^2 \\equiv 1 \\pmod 3$ となるため、$p^2 + 2 \\equiv 0 \\pmod 3$ かつ $p^2 + 2 > 3$ となり素数にならない。$p = 3$ のとき $p^2 + 2 = 11$ は素数。"
+      },
+      {
+        id: "exam_osaka_int",
+        category: "阪大・有名テーマ（キングプロパティ）",
+        tex: "$$ \\int_{0}^{\\frac{\\pi}{2}} \\frac{\\sin x}{\\sin x + \\cos x} \\, dx $$",
+        note: "次の定積分の値を求めよ。",
+        hint: "$x = \\frac{\\pi}{2} - t$ と置換した積分を $I$ とおき、元の式 $I$ と足し合わせてみましょう。",
+        ans: "$$ \\frac{\\pi}{4} $$ 置換すると $I = \\int_0^{\\pi/2} \\frac{\\cos t}{\\cos t + \\sin t} dt$。元の式と足すと $2I = \\int_0^{\\pi/2} 1 \\, dx = \\frac{\\pi}{2}$ より $I = \\frac{\\pi}{4}$。"
+      },
+      {
+        id: "exam_tokyo_diff",
+        category: "東京大学（有名問題・面積）",
+        tex: "$$ \\text{放物線 } y = x^2 \\text{ と接線の囲む面積} $$",
+        note: "放物線 $y = x^2$ とその上の2点 $x = \\alpha, \\beta$（$\\alpha < \\beta$）における2本の接線で囲まれる図形の面積を求めよ。",
+        hint: "2接線の交点の $x$ 座標は $\\frac{\\alpha + \\beta}{2}$ です。左右に分けて積分すると綺麗に $\\frac{1}{12}$ 公式が現れます。",
+        ans: "$$ \\frac{(\\beta - \\alpha)^3}{12} $$ 放物線と弦で囲まれる面積（$\\frac{(\\beta-\\alpha)^3}{6}$）のちょうど半分になります。"
+      },
+      {
+        id: "exam_hitotsubashi_int",
+        category: "一橋大学（定番整数問題）",
+        tex: "$$ 3^n - 2^n = 1 $$",
+        note: "$n$ が自然数のとき、上の方程式を満たす $n$ は何か（また、より一般の整数の評価を考えてみよう）。",
+        hint: "$n=1$ は明らかに解です。$n \\ge 2$ のとき $3^n - 2^n = (2+1)^n - 2^n$ を二項定理で展開して大きさを比べます。",
+        ans: "$$ n = 1 $$ $n \\ge 2$ のとき、$3^n - 2^n = (2+1)^n - 2^n \\ge n \\cdot 2^{n-1} + 1 > 1$ となるため解を持たない。"
+      }
+    ];
+
+    function getMathListByTab(tab) {
+      if (tab === 'calc') return MATH_CALC_PROBLEMS;
+      if (tab === 'exam') return MATH_EXAM_PROBLEMS;
+      return MATH_THINK_PROBLEMS;
+    }
+
+    function findMathProblemById(id) {
+      var tabs = [
+        { tab: 'think', list: MATH_THINK_PROBLEMS },
+        { tab: 'calc', list: MATH_CALC_PROBLEMS },
+        { tab: 'exam', list: MATH_EXAM_PROBLEMS }
+      ];
+      for (var t = 0; t < tabs.length; t++) {
+        for (var i = 0; i < tabs[t].list.length; i++) {
+          if (tabs[t].list[i].id === id) {
+            return { tab: tabs[t].tab, idx: i, item: tabs[t].list[i] };
+          }
+        }
+      }
+      return null;
+    }
+
     // --- 初期ルーティン（Hevy風） ---
     var DEFAULT_ROUTINES = [
       { id: "r1", name: "上半身（押す日）", exercises: ["ベンチプレス", "ダンベルショルダープレス", "トライセプスプッシュダウン"] },
@@ -553,7 +700,8 @@
       testFeedback: '',
       testShowAnswer: false,
       // 数学
-      mathIdx: 0,
+      mathTab: 'think', // 'think' | 'calc' | 'exam'
+      mathIdxMap: { think: 0, calc: 0, exam: 0 },
       mathShowHint: false,
       mathShowAns: false,
       mathFavs: safeParse('math_favs') || [],
@@ -788,7 +936,7 @@
 
         var mathChoice = document.createElement('button');
         mathChoice.className = "select-card math-choice";
-        mathChoice.innerHTML = '<div style="font-size:16px;font-weight:bold;color:#38bdf8;margin-bottom:4px;">∑ 数学の思考トリガー</div><div style="font-size:12px;color:#94a3b8;">1つの数式・問いから自由に思考を広げる（ヒント・解説・メモ帳付き）</div>';
+        mathChoice.innerHTML = '<div style="font-size:16px;font-weight:bold;color:#38bdf8;margin-bottom:4px;">∑ 数学（思考 / 計算 / 入試）</div><div style="font-size:12px;color:#94a3b8;">思考トリガー・計算ドリル・過去の入試問題（ヒント・解説・メモ帳付き）</div>';
         mathChoice.onclick = function() { state.subject = 'math'; render(); };
 
         var woChoice = document.createElement('button');
@@ -1258,7 +1406,6 @@
           calCard.appendChild(grid);
           app.appendChild(calCard);
 
-          // 選択日の詳細ログ表示
           var selectedLogs = [];
           state.woHistory.forEach(function(h, idx) {
             if (h.date === state.woSelectedDate) {
@@ -1322,16 +1469,19 @@
         return;
       }
 
-      // 4. 数学モード画面
+      // 4. 数学モード画面（3タブ構成）
       if (state.subject === 'math') {
-        var p = MATH_PROBLEMS[state.mathIdx];
+        var mList = getMathListByTab(state.mathTab);
+        var curIdx = state.mathIdxMap[state.mathTab] || 0;
+        if (curIdx >= mList.length) curIdx = 0;
+        var p = mList[curIdx];
 
         var mHeader = document.createElement('div');
         mHeader.style.display = "flex";
         mHeader.style.justifyContent = "space-between";
         mHeader.style.alignItems = "center";
-        mHeader.style.marginBottom = "14px";
-        mHeader.innerHTML = '<strong style="font-size:14px;color:#94a3b8;">∑ MATH CONTEMPLATION</strong>';
+        mHeader.style.marginBottom = "12px";
+        mHeader.innerHTML = '<strong style="font-size:14px;color:#94a3b8;">∑ MATH STUDIO</strong>';
 
         var mBtnGroup = document.createElement('div');
         mBtnGroup.style.display = "flex";
@@ -1352,6 +1502,28 @@
         mHeader.appendChild(mBtnGroup);
         app.appendChild(mHeader);
 
+        // 数学サブタブ
+        var mTabs = document.createElement('div');
+        mTabs.className = "math-tabs";
+        var mTabDefs = [
+          { id: 'think', label: '🧠 思考トリガー' },
+          { id: 'calc', label: '⚡ 計算ドリル' },
+          { id: 'exam', label: '🏛️ 入試・過去問' }
+        ];
+        mTabDefs.forEach(function(td) {
+          var tb = document.createElement('button');
+          tb.className = "math-tab " + (state.mathTab === td.id ? "active" : "");
+          tb.textContent = td.label;
+          tb.onclick = function() {
+            state.mathTab = td.id;
+            state.mathShowHint = false;
+            state.mathShowAns = false;
+            render();
+          };
+          mTabs.appendChild(tb);
+        });
+        app.appendChild(mTabs);
+
         var mCard = document.createElement('div');
         mCard.className = "math-card";
 
@@ -1361,7 +1533,7 @@
         topMeta.style.alignItems = "center";
 
         var tag = document.createElement('span');
-        tag.className = "math-tag";
+        tag.className = "math-tag " + (state.mathTab === 'calc' ? "calc-tag" : (state.mathTab === 'exam' ? "exam-tag" : ""));
         tag.style.marginBottom = "0";
         tag.textContent = p.category;
 
@@ -1388,13 +1560,17 @@
 
         var nextMathBtn = document.createElement('button');
         nextMathBtn.className = "btn-math-main";
-        nextMathBtn.textContent = "🎲 次の式・問いを出す";
+        nextMathBtn.textContent = "🎲 次の問題を出す (" + (curIdx + 1) + "/" + mList.length + ")";
         nextMathBtn.onclick = function() {
           var nextIdx;
-          do {
-            nextIdx = Math.floor(Math.random() * MATH_PROBLEMS.length);
-          } while (nextIdx === state.mathIdx && MATH_PROBLEMS.length > 1);
-          state.mathIdx = nextIdx;
+          if (mList.length <= 1) {
+            nextIdx = 0;
+          } else {
+            do {
+              nextIdx = Math.floor(Math.random() * mList.length);
+            } while (nextIdx === curIdx);
+          }
+          state.mathIdxMap[state.mathTab] = nextIdx;
           state.mathShowHint = false;
           state.mathShowAns = false;
           render();
@@ -1437,7 +1613,7 @@
         var memoCard = document.createElement('div');
         memoCard.className = "math-card";
         memoCard.style.padding = "16px 18px";
-        memoCard.innerHTML = '<div style="font-size:12px;font-weight:bold;color:#94a3b8;">✍️ 思考メモ（自動保存）</div>';
+        memoCard.innerHTML = '<div style="font-size:12px;font-weight:bold;color:#94a3b8;">✍️ 思考・途中計算メモ（自動保存）</div>';
 
         var textarea = document.createElement('textarea');
         textarea.className = "math-textarea";
@@ -1454,17 +1630,17 @@
           var stockCard = document.createElement('div');
           stockCard.className = "math-card";
           stockCard.style.padding = "16px 18px";
-          stockCard.innerHTML = '<div style="font-size:12px;font-weight:bold;color:#fbbf24;margin-bottom:10px;">★ ストックした問い（タップで再表示）</div>';
+          stockCard.innerHTML = '<div style="font-size:12px;font-weight:bold;color:#fbbf24;margin-bottom:10px;">★ ストックした問題（タップで再表示）</div>';
 
           state.mathFavs.forEach(function(favId) {
-            var foundIdx = MATH_PROBLEMS.findIndex(function(item) { return item.id === favId; });
-            if (foundIdx !== -1) {
-              var item = MATH_PROBLEMS[foundIdx];
+            var found = findMathProblemById(favId);
+            if (found) {
               var sRow = document.createElement('div');
               sRow.className = "stock-item";
-              sRow.innerHTML = '<span>' + item.category + ' — ' + item.note + '</span><span style="color:#38bdf8;">開く →</span>';
+              sRow.innerHTML = '<span>' + found.item.category + ' — ' + found.item.note + '</span><span style="color:#38bdf8;">開く →</span>';
               sRow.onclick = function() {
-                state.mathIdx = foundIdx;
+                state.mathTab = found.tab;
+                state.mathIdxMap[found.tab] = found.idx;
                 state.mathShowHint = false;
                 state.mathShowAns = false;
                 render();
