@@ -507,8 +507,75 @@
       }
     ];
 
-    // --- 数学データ 2: 計算ドリル ---
+    // --- 数学データ 2: 計算ドリル（基礎〜応用） ---
     var MATH_CALC_PROBLEMS = [
+      // ▼ 追加した基礎レベル（中学〜高校基礎）
+      {
+        id: "calc_basic_eq1",
+        category: "基礎 / 1次方程式",
+        tex: "$$ 3(x - 2) = x + 4 $$",
+        note: "x の値を求めよ。",
+        hint: "まず左辺のかっこを外して、x の項を左辺、数字を右辺にまとめます。",
+        ans: "$$ x = 5 $$ $3x - 6 = x + 4 \\Rightarrow 2x = 10 \\Rightarrow x = 5$。"
+      },
+      {
+        id: "calc_basic_sim1",
+        category: "基礎 / 連立方程式",
+        tex: "$$ \\begin{cases} 2x + y = 7 \\\\ x - y = 2 \\end{cases} $$",
+        note: "x, y の値を求めよ。",
+        hint: "2つの式をそのまま足し算すると y が消えます。",
+        ans: "$$ x = 3, \\ y = 1 $$ 足すと $3x = 9 \\Rightarrow x = 3$。2番目の式に代入して $3 - y = 2 \\Rightarrow y = 1$。"
+      },
+      {
+        id: "calc_basic_fact1",
+        category: "基礎 / 因数分解",
+        tex: "$$ x^2 - 5x + 6 $$",
+        note: "因数分解せよ。",
+        hint: "足して $-5$、掛けて $+6$ になる2つの整数を探します。",
+        ans: "$$ (x - 2)(x - 3) $$ $(-2) + (-3) = -5$、$(-2) \\times (-3) = 6$。"
+      },
+      {
+        id: "calc_basic_quad1",
+        category: "基礎 / 2次方程式",
+        tex: "$$ x^2 - 4x - 12 = 0 $$",
+        note: "方程式を解け。",
+        hint: "足して $-4$、掛けて $-12$ になる2つの数を見つけて因数分解します。",
+        ans: "$$ x = 6, \\ -2 $$ $(x - 6)(x + 2) = 0$ より $x = 6, -2$。"
+      },
+      {
+        id: "calc_basic_sqrt1",
+        category: "基礎 / 平方根",
+        tex: "$$ \\sqrt{12} + \\sqrt{27} - \\sqrt{3} $$",
+        note: "計算して最も簡単な形にせよ。",
+        hint: "$\\sqrt{12} = 2\\sqrt{3}$、$\\sqrt{27} = 3\\sqrt{3}$ のように、ルートの中を小さくします。",
+        ans: "$$ 4\\sqrt{3} $$ $2\\sqrt{3} + 3\\sqrt{3} - \\sqrt{3} = (2 + 3 - 1)\\sqrt{3} = 4\\sqrt{3}$。"
+      },
+      {
+        id: "calc_basic_comp2",
+        category: "基礎 / 平方完成（数I）",
+        tex: "$$ y = x^2 - 6x + 5 $$",
+        note: "平方完成をして、頂点の座標を求めよ。",
+        hint: "$x$ の係数 $-6$ の半分である $-3$ を使って $(x - 3)^2$ を作り、余分な $9$ を引きます。",
+        ans: "$$ y = (x - 3)^2 - 4 $$ 頂点の座標は **$(3, -4)$**。"
+      },
+      {
+        id: "calc_basic_ineq1",
+        category: "基礎 / 1次不等式（数I）",
+        tex: "$$ -2x + 5 > 1 $$",
+        note: "不等式を解け。",
+        hint: "マイナスで両辺を割るときは、**不等号の向きが逆**になることに注意！",
+        ans: "$$ x < 2 $$ $-2x > -4 \\Rightarrow x < 2$。"
+      },
+      {
+        id: "calc_basic_prob1",
+        category: "基礎 / 確率（数A）",
+        tex: "$$ \\text{大小2つのサイコロを同時に振る} $$",
+        note: "出た目の和が $7$ になる確率を求めよ。",
+        hint: "全体の通り数は $6 \\times 6 = 36$ 通り。和が7になる組み合わせは $(1,6), (2,5), \\dots$ と数えてみよう。",
+        ans: "$$ \\frac{1}{6} $$ 和が7になるのは $(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$ の $6$ 通り。$\\frac{6}{36} = \\frac{1}{6}$。"
+      },
+
+      // ▼ これまでの標準〜応用問題（そのまま保持）
       {
         id: "calc_int1",
         category: "定積分（置換積分）",
@@ -575,8 +642,59 @@
       }
     ];
 
-    // --- 数学データ 3: 入試・過去問 ---
+    // --- 数学データ 3: 入試・過去問（基礎〜難関大） ---
     var MATH_EXAM_PROBLEMS = [
+      // ▼ 追加した基礎レベル（高校入試・共通テスト基礎）
+      {
+        id: "exam_basic_tri1",
+        category: "基礎 / 高校入試（三平方の定理）",
+        tex: "$$ \\text{直角三角形の2辺が } 6 \\text{ と } 8 $$",
+        note: "この2辺が直角をはさむ辺であるとき、斜辺の長さを求めよ。",
+        hint: "三平方の定理 $a^2 + b^2 = c^2$ にあてはめます（$3:4:5$ の比の2倍です）。",
+        ans: "$$ 10 $$ $6^2 + 8^2 = 36 + 64 = 100 = 10^2$ より、斜辺は $10$。"
+      },
+      {
+        id: "exam_basic_func1",
+        category: "基礎 / 高校入試（1次関数）",
+        tex: "$$ (1, 3), \\quad (3, 7) $$",
+        note: "この2点を通る直線の式を求めよ。",
+        hint: "まず傾き $a = \\frac{yの増加量}{xの増加量} = \\frac{7 - 3}{3 - 1}$ を求めてから、$y = ax + b$ に点を代入します。",
+        ans: "$$ y = 2x + 1 $$ 傾き $a = \\frac{4}{2} = 2$。$(1, 3)$ を代入して $3 = 2(1) + b \\Rightarrow b = 1$。"
+      },
+      {
+        id: "exam_basic_div1",
+        category: "基礎 / 共通テスト基礎（整数）",
+        tex: "$$ 36 \\text{ の正の約数} $$",
+        note: "$36$ の正の約数は全部で何個あるか。",
+        hint: "まず $36$ を素因数分解します（$36 = 2^a \\times 3^b$）。約数の個数は $(a+1)(b+1)$ で出ます。",
+        ans: "$$ 9\\text{ 個} $$ $36 = 2^2 \\times 3^2$ より、$(2+1)(2+1) = 3 \\times 3 = 9$ 個。（書き出してもOK：1,2,3,4,6,9,12,18,36）"
+      },
+      {
+        id: "exam_basic_seq1",
+        category: "基礎 / 高校入試（規則性）",
+        tex: "$$ 2, \\ 5, \\ 8, \\ 11, \\ 14, \\ \\dots $$",
+        note: "一定の規則で並ぶ上の数列の、$10$ 番目の数を求めよ。",
+        hint: "隣り合う数の差が常に $+3$（等差数列）です。$1$ 番目から $10$ 番目までは $+3$ が何回分あるか考えよう。",
+        ans: "$$ 29 $$ $2 + 3 \\times (10 - 1) = 2 + 27 = 29$。"
+      },
+      {
+        id: "exam_basic_prob2",
+        category: "基礎 / 高校入試（場合の数）",
+        tex: "$$ \\text{赤玉2個、白玉3個が入った袋} $$",
+        note: "同時に2個の玉を取り出すとき、2個とも白玉である確率を求めよ。",
+        hint: "5個から2個選ぶ組み合わせは $\\frac{5 \\times 4}{2} = 10$ 通り。白玉3個から2個選ぶ組み合わせは何通り？",
+        ans: "$$ \\frac{3}{10} $$ 全体は ${}_5C_2 = 10$ 通り、白2個は ${}_3C_2 = 3$ 通り。よって $\\frac{3}{10}$。"
+      },
+      {
+        id: "exam_basic_word1",
+        category: "基礎 / 高校入試（割合）",
+        tex: "$$ \\text{定価 } 2000\\text{円の商品} $$",
+        note: "定価の $20\\%$ 引きで売ったときの値段はいくらか。",
+        hint: "$20\\%$ 引きということは、元の値段の $80\\%$（$0.8$ 倍）で買えるということです。",
+        ans: "$$ 1600\\text{円} $$ $2000 \\times (1 - 0.2) = 2000 \\times 0.8 = 1600$ 円。"
+      },
+
+      // ▼ これまでの難関大入試・有名問題（そのまま保持）
       {
         id: "exam_tokyo_pi",
         category: "東京大学（2003・前期理系）",
@@ -590,7 +708,7 @@
         category: "京都大学（2006・後期理系）",
         tex: "$$ \\tan 1^\\circ $$",
         note: "$\\tan 1^\\circ$ は有理数か無理数か。",
-        hint: "背理法で「$\\tan 1^\\circ$ が有理数」と仮定します。正接の加法定理を繰り返し使うと、$\tan n^\\circ$ もすべて有理数になります。",
+        hint: "背理法で「$\\tan 1^\\circ$ が有理数」と仮定します。正接の加法定理を繰り返し使うと、$\\tan n^\\circ$ もすべて有理数になります。",
         ans: "**無理数**である。$\\tan 1^\\circ$ が有理数と仮定すると、加法定理 $\\tan((n+1)^\\circ) = \\frac{\\tan n^\\circ + \\tan 1^\\circ}{1 - \\tan n^\\circ \\tan 1^\\circ}$ により帰納的に $\\tan 60^\\circ = \\sqrt{3}$ も有理数となってしまい矛盾する。"
       },
       {
@@ -936,7 +1054,7 @@
 
         var mathChoice = document.createElement('button');
         mathChoice.className = "select-card math-choice";
-        mathChoice.innerHTML = '<div style="font-size:16px;font-weight:bold;color:#38bdf8;margin-bottom:4px;">∑ 数学（思考 / 計算 / 入試）</div><div style="font-size:12px;color:#94a3b8;">思考トリガー・計算ドリル・過去の入試問題（ヒント・解説・メモ帳付き）</div>';
+        mathChoice.innerHTML = '<div style="font-size:16px;font-weight:bold;color:#38bdf8;margin-bottom:4px;">∑ 数学（思考 / 計算 / 入試）</div><div style="font-size:12px;color:#94a3b8;">思考トリガー・計算ドリル・過去の入試問題（基礎〜応用・ヒント/メモ付き）</div>';
         mathChoice.onclick = function() { state.subject = 'math'; render(); };
 
         var woChoice = document.createElement('button');
